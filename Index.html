@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - Key Generator (Local)</title>
+<script>
+  // Local storage में keys save करने के लिए array
+  let keysData = [];
+
+  function generateKey() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let key = '';
+    for (let i = 0; i < 16; i++) key += chars.charAt(Math.floor(Math.random() * chars.length));
+    return key;
+  }
+
+  function addKey(type) {
+    const key = generateKey();
+    const createdAt = new Date().toISOString();
+    keysData.push({ key, type, createdAt });
+    alert("Key Generated: " + key + " (" + type + ")");
+    loadKeys();
+  }
+
+  function loadKeys() {
+    const keysList = document.getElementById('keysList');
+    keysList.innerHTML = '';
+    if (keysData.length > 0) {
+      keysData.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.key} | Type: ${item.type} | Created: ${new Date(item.createdAt).toLocaleString()}`;
+        keysList.appendChild(li);
+      });
+    } else {
+      keysList.innerHTML = '<li>No keys found.</li>';
+    }
+  }
+
+  window.addKey = addKey;
+  window.onload = loadKeys;
+</script>
+<style>
+  body { font-family: Arial; margin: 20px; background: #f4f4f4; }
+  h1 { text-align: center; }
+  button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { background: #fff; margin: 5px 0; padding: 10px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<h1>Admin Panel - Key Generator (Local)</h1>
+<div style="text-align:center;">
+  <button onclick="addKey('single')">Generate Single Device Key</button>
+  <button onclick="addKey('dual')">Generate Dual Device Key</button>
+  <button onclick="addKey('unlimited')">Generate Unlimited Device Key</button>
+</div>
+<h2>Generated Keys:</h2>
+<ul id="keysList">
+  <li>Loading...</li>
+</ul>
+</body>
+</html>
